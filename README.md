@@ -1,14 +1,23 @@
+
+
 # 🎉 Event Management System (EMS)
 
 ### A Full-Stack Web Application for Seamless Event Management
 
-\<p align="center">
-&#x20; \<strong>Plan. Manage. Register. Experience.\</strong>
-\</p>
+<p align="center">
+  <strong>Plan. Manage. Register. Experience.</strong>
+</p>
 
-\<p align="center">   A web-based Event Management System designed to simplify event creation, student registrations, and administrative operations through an integrated full-stack application. \</p>
+<p align="center">
+  A web-based Event Management System designed to simplify event creation, student registrations, and administrative operations through an integrated full-stack application.
+</p>
 
-\<p align="center">   ![React]\([https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black))   ![Node.js]\([https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white))   ![Express]\([https://img.shields.io/badge/Framework-Express-black?style=for-the-badge&logo=express](https://img.shields.io/badge/Framework-Express-black?style=for-the-badge\&logo=express))   ![MongoDB]\([https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)) \</p>
+<p align="center">
+  ![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+  ![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+  ![Express](https://img.shields.io/badge/Framework-Express-black?style=for-the-badge&logo=express)
+  ![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+</p>
 
 ---
 
@@ -44,7 +53,7 @@ The system uses **React.js** for the frontend, **Node.js and Express.js** for ba
 
 - 🔗 React frontend integrated with Express REST APIs.
 - 🗄️ MongoDB database integration.
-- 🔄 Real-time API communication between frontend and backend.
+- 🔄 API communication between frontend and backend.
 - ✔️ Input validation and error handling.
 - 📱 Simple and user-friendly interface.
 
@@ -52,19 +61,19 @@ The system uses **React.js** for the frontend, **Node.js and Express.js** for ba
 
 ## 🛠️ Technology Stack
 
-| Technology   | Purpose                           |
-| ------------ | --------------------------------- |
-| React.js     | Frontend development              |
-| JavaScript   | Application logic                 |
-| HTML5        | Web page structure                |
-| CSS3         | Styling and layout                |
-| Node.js      | Backend runtime                   |
-| Express.js   | REST API development              |
-| MongoDB      | Database management               |
-| Mongoose     | MongoDB object modeling           |
-| Axios        | HTTP requests and API integration |
-| React Router | Frontend navigation               |
-| Git & GitHub | Version control                   |
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript | Application logic |
+| HTML5 | Web page structure |
+| CSS3 | Styling and layout |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database management |
+| Mongoose | MongoDB object modeling |
+| Axios | HTTP requests and API integration |
+| React Router | Frontend navigation |
+| Git & GitHub | Version control |
 
 ---
 
@@ -97,7 +106,7 @@ The application follows a client-server architecture.
                      │ Mongoose
                      ▼
         ┌──────────────────────────┐
-        │       MongoDB            │
+        │         MongoDB          │
         │                          │
         │    Events Collection     │
         │    Registrations         │
@@ -198,8 +207,8 @@ Create a `.env` file inside the `backend` folder:
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/ems
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=admin123
+ADMIN_USERNAME=your_admin_username
+ADMIN_PASSWORD=your_admin_password
 ```
 
 Start the backend server:
@@ -242,7 +251,7 @@ Open your browser and visit:
 
 [**http://localhost:3000**](http://localhost:3000)
 
-Make sure MongoDB is running before starting the backend.
+**Important:** Make sure MongoDB is running before starting the backend.
 
 ---
 
@@ -252,28 +261,28 @@ The backend provides REST APIs for event management, student registration, and a
 
 ### 📅 Event APIs
 
-| Method | Endpoint          | Description         |
-| ------ | ----------------- | ------------------- |
-| GET    | `/api/events`     | Retrieve all events |
-| POST   | `/api/events`     | Create a new event  |
-| PUT    | `/api/events/:id` | Update an event     |
-| DELETE | `/api/events/:id` | Delete an event     |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/events` | Retrieve all events |
+| POST | `/api/events` | Create a new event |
+| PUT | `/api/events/:id` | Update an event |
+| DELETE | `/api/events/:id` | Delete an event |
 
 ### 🎓 Registration APIs
 
-| Method | Endpoint                            | Description                         |
-| ------ | ----------------------------------- | ----------------------------------- |
-| POST   | `/api/registrations`                | Register a student                  |
-| GET    | `/api/registrations`                | Retrieve all registrations          |
-| GET    | `/api/registrations/event/:eventId` | Retrieve registrations for an event |
-| PUT    | `/api/registrations/:id/status`     | Update registration status          |
-| DELETE | `/api/registrations/:id`            | Delete a registration               |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/registrations` | Register a student |
+| GET | `/api/registrations` | Retrieve all registrations |
+| GET | `/api/registrations/event/:eventId` | Retrieve registrations for an event |
+| PUT | `/api/registrations/:id/status` | Update registration status |
+| DELETE | `/api/registrations/:id` | Delete a registration |
 
 ### 🔐 Admin API
 
-| Method | Endpoint           | Description                |
-| ------ | ------------------ | -------------------------- |
-| POST   | `/api/admin/login` | Validate admin credentials |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/admin/login` | Validate admin credentials |
 
 ---
 
@@ -323,7 +332,7 @@ This project uses environment variables for database configuration and administr
 
 The current admin login implementation performs credential validation but does not include JWT/session authentication or protected backend routes. Additional security mechanisms are recommended before production deployment.
 
-Never commit your `.env` file or expose actual credentials in a public repository.
+**Never commit your `.env` file or expose actual credentials in a public repository.**
 
 ---
 
@@ -357,11 +366,11 @@ Never commit your `.env` file or expose actual credentials in a public repositor
 
 Engineering Student | Full-Stack Developer
 
-\<p>
-&#x20; \<a href="[https://github.com/deepalakshmi-ssr](https://github.com/deepalakshmi-ssr)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge\&logo=github)" alt="GitHub"/>
-&#x20; \</a>
-\</p>
+<p>
+  <a href="https://github.com/deepalakshmi-ssr">
+    <img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+  </a>
+</p>
 
 ---
 
@@ -373,8 +382,9 @@ Your support and feedback are always appreciated.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Built with ❤️ and a passion for technology.\</strong>
-&#x20; \<br/>
-&#x20; \<sub>© 2026 Event Management System\</sub>
-\</p>
+<p align="center">
+  <strong>Built with ❤️ and a passion for technology.</strong>
+  <br/>
+  <sub>© 2026 Event Management System</sub>
+</p>
+
