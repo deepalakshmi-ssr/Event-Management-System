@@ -11,14 +11,6 @@
 <p align="center">
   A web-based Event Management System designed to simplify event creation, student registrations, and administrative operations through an integrated full-stack application.
 </p>
-
-<p align="center">
-  ![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-  ![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-  ![Express](https://img.shields.io/badge/Framework-Express-black?style=for-the-badge&logo=express)
-  ![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-</p>
-
 ---
 
 ## 📌 Overview
