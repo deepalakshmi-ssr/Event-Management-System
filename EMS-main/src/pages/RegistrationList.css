@@ -1,0 +1,61 @@
+
+.registration-list {
+  padding: 30px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.registration-list h1 {
+  color: #243b55;
+  margin-bottom: 30px;
+}
+
+.registration-list table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.registration-list th {
+  background-color: #243b55;
+  color: white;
+  padding: 15px;
+}
+
+.registration-list td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.registration-list tr:hover {
+  background-color: #f1f1f1;
+}
+
+
+@media screen and (max-width: 600px) {
+
+  .registration-list {
+    padding: 10px;
+  }
+
+  .registration-list table {
+    min-width: 750px;
+  }
+
+}
+
+.registration-list td.approved {
+  color: green;
+  font-weight: bold;
+}
+
+.registration-list td.rejected {
+  color: red;
+  font-weight: bold;
+}
+
+.registration-list td.pending {
+  color: orange;
+  font-weight: bold;
+}
+

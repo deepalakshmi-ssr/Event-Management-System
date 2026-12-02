@@ -1,0 +1,57 @@
+
+.existing-events {
+  width: 90%;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.existing-events h2 {
+  color: #243b55;
+  margin-bottom: 20px;
+}
+
+.existing-event-card {
+  background-color: white;
+  padding: 20px;
+  margin: 15px auto;
+  width: 80%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px gray;
+}
+
+.existing-event-card h3 {
+  color: #243b55;
+  margin-bottom: 10px;
+}
+
+.existing-event-card p {
+  margin: 8px;
+}
+
+.existing-event-card button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #243b55;
+  color: white;
+}
+
+.existing-event-card button:hover {
+  background-color: #f9ca24;
+  color: black;
+}
+
+
+@media screen and (max-width: 600px) {
+
+  .add-event-form {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .existing-event-card {
+    width: 95%;
+  }
+
+}
