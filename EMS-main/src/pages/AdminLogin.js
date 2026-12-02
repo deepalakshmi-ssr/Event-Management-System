@@ -1,38 +1,36 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API from '../api';
 import './AdminLogin.css';
 
 function AdminLogin({ setIsAdminLoggedIn }) {
-
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (username === 'admin' && password === 'admin123') {
+    try {
+      const response = await API.post('/admin/login', {
+        username,
+        password
+      });
 
-      setIsAdminLoggedIn(true);
-
-      alert('Login Successful!');
-
-      navigate('/admin-dashboard');
-
-    } else {
-
-      alert('Invalid Username or Password');
-
+      if (response.data.success) {
+        setIsAdminLoggedIn(true);
+        alert('Login Successful!');
+        navigate('/admin-dashboard');
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || 'Unable to login');
     }
   };
 
   return (
     <div className="login-container">
-
       <form className="login-form" onSubmit={handleLogin}>
-
         <h2>Admin Login</h2>
 
         <input
@@ -50,9 +48,7 @@ function AdminLogin({ setIsAdminLoggedIn }) {
         />
 
         <button type="submit">Login</button>
-
       </form>
-
     </div>
   );
 }

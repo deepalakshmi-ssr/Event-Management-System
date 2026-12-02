@@ -1,10 +1,9 @@
-
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
+import API from '../api';
 import './StudentRegistration.css';
 
 function StudentRegistration() {
-
   const { id } = useParams();
 
   const [name, setName] = useState('');
@@ -12,27 +11,37 @@ function StudentRegistration() {
   const [department, setDepartment] = useState('');
   const [year, setYear] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (name === '' || email === '' || department === '' || year === '') {
+    if (!name || !email || !department || !year) {
       alert('Please fill all the fields');
+      return;
     }
-    else {
+
+    try {
+      await API.post('/registrations', {
+        name,
+        email,
+        department,
+        year,
+        event: id
+      });
+
       alert('Registration Successful!');
 
       setName('');
       setEmail('');
       setDepartment('');
       setYear('');
+    } catch (error) {
+      alert(error.response?.data?.message || 'Registration failed');
     }
   };
 
   return (
     <div className="registration-container">
-
       <form className="registration-form" onSubmit={handleSubmit}>
-
         <h2>Student Registration</h2>
 
         <p>Event ID: {id}</p>
@@ -70,9 +79,7 @@ function StudentRegistration() {
         </select>
 
         <button type="submit">Register</button>
-
       </form>
-
     </div>
   );
 }

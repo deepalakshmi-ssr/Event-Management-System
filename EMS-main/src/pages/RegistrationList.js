@@ -1,35 +1,49 @@
-
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import API from '../api';
 import './RegistrationList.css';
 
-function RegistrationList({ registrations, setRegistrations }) {
+function RegistrationList() {
+  const [registrations, setRegistrations] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem(
-      'registrations',
-      JSON.stringify(registrations)
-    );
-  }, [registrations]);
+    const loadRegistrations = async () => {
+      try {
+        const response = await API.get('/registrations');
+        setRegistrations(response.data);
+      } catch (error) {
+        console.error('Error loading registrations:', error);
+        alert('Unable to load registrations');
+      }
+    };
 
-  const updateStatus = (id, status) => {
+    loadRegistrations();
+  }, []);
 
-    const updatedRegistrations = registrations.map((student) =>
-      student.id === id
-        ? { ...student, status: status }
-        : student
-    );
+  const updateStatus = async (id, status) => {
+    try {
+      const response = await API.put(
+        `/registrations/${id}/status`,
+        { status }
+      );
 
-    setRegistrations(updatedRegistrations);
+      setRegistrations(registrations.map((student) =>
+        student._id === id
+          ? { ...student, status: response.data.status }
+          : student
+      ));
 
+      alert(`Registration ${status}!`);
+    } catch (error) {
+      console.error('Status update failed:', error);
+      alert(error.response?.data?.message || 'Unable to update status');
+    }
   };
 
   return (
     <div className="registration-list">
-
       <h1>Student Registration List</h1>
 
       <table>
-
         <thead>
           <tr>
             <th>ID</th>
@@ -44,48 +58,44 @@ function RegistrationList({ registrations, setRegistrations }) {
         </thead>
 
         <tbody>
-
           {registrations.map((student) => (
+            <tr key={student._id}>
+              <td>{student._id}</td>
+              <td>{student.name || student.studentName || 'N/A'}</td>
+              <td>{student.email || 'N/A'}</td>
+              <td>{student.department || 'N/A'}</td>
+              <td>{student.year || 'N/A'}</td>
+              <td>{student.event?.title || 'N/A'}</td>
 
-            <tr key={student.id}>
-
-              <td>{student.id}</td>
-              <td>{student.name}</td>
-              <td>{student.email}</td>
-              <td>{student.department}</td>
-              <td>{student.year}</td>
-              <td>{student.event}</td>
-
-              <td className={student.status.toLowerCase()}>
-                {student.status}
+              <td className={(student.status || 'Pending').toLowerCase()}>
+                {student.status || 'Pending'}
               </td>
 
               <td>
-
                 <button
-                  onClick={() => updateStatus(student.id, 'Approved')}
-                  disabled={student.status === 'Approved' || student.status === 'Rejected'}
+                  onClick={() => updateStatus(student._id, 'Approved')}
+                  disabled={
+                    student.status === 'Approved' ||
+                    student.status === 'Rejected'
+                  }
                 >
                   Approve
                 </button>
 
                 <button
-                  onClick={() => updateStatus(student.id, 'Rejected')}
-                  disabled={student.status === 'Rejected' || student.status === 'Approved'}
+                  onClick={() => updateStatus(student._id, 'Rejected')}
+                  disabled={
+                    student.status === 'Rejected' ||
+                    student.status === 'Approved'
+                  }
                 >
                   Reject
                 </button>
-
               </td>
-
             </tr>
-
           ))}
-
         </tbody>
-
       </table>
-
     </div>
   );
 }
