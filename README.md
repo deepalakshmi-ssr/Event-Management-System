@@ -11,7 +11,7 @@
 <p align="center">
   A web-based Event Management System designed to simplify event creation, student registrations, and administrative operations through an integrated full-stack application.
 </p>
----
+
 
 ## 📌 Overview
 
